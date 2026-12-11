@@ -24,6 +24,30 @@
           "value": "这个问题旨在判定有限 quandle 的全自同构群能否实现所有有限非阿贝尔单群。原文给出了交错群的实现。"
         }
       },
+      "review": {
+        "boundary_cases": "The nonabelian condition excludes trivial and cyclic groups. Empty and singleton quandles have trivial automorphism groups and cannot witness the required isomorphism.",
+        "correspondence": {
+          "conclusion": "For each such group there exists a quandle on a finite carrier with a group isomorphism between its full automorphism group and the input group.",
+          "correspondence": "The group premises are explicit. The finite witness carries a Mathlib Quandle structure, and the permutation subgroup implements the full automorphism group under composition.",
+          "definitions": "Pages four and five define a quandle by bijective right translations, right self-distributivity and idempotence. Its automorphisms are all operation-preserving self-bijections.",
+          "hypotheses": "The input has a group structure, a finite carrier, a pair of noncommuting elements, and only the trivial and whole group as normal subgroups.",
+          "reviewer": "site-review-D4vi9WimytaosTEoZUAg6iyj7h2n7JoRPYVUpiWrrG0",
+          "scope": "The reviewed target is the positive universal assertion in Question Three. Corollary Three dot Ten covers alternating groups. The fixed TrureTuring refutation concerns Question Two.",
+          "source_statement": "Question Three in Section Four on page sixteen asks whether every finite non-abelian simple group is the automorphism group of a finite quandle."
+        },
+        "dependencies": "The formalization uses Mathlib group, finite-type, quandle, permutation, subgroup and multiplicative-equivalence definitions. The paper supplies the definitions and question being formalized.",
+        "domains": "Both group and quandle carriers are finite. Each finite mathematical carrier has an isomorphic copy in the stated Lean universe.",
+        "evidence": {
+          "audit_sha256": "1f18b04f2d546907d304b181596755776e27d70ce62e758d8a684404a9726354",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9de46b5999167021c115cb73265d53b2569356cedc984e20c3b5ec98e4446d98"
+        },
+        "nonvacuity": "The alternating group of degree five supplies an admissible input. Corollary Three dot Ten supplies finite quandle realizations for alternating groups.",
+        "preparer": "site-publication-d786521ec02536764089417ac74eec8576eb55c5",
+        "reviewer": "site-review-D4vi9WimytaosTEoZUAg6iyj7h2n7JoRPYVUpiWrrG0",
+        "source_sha256": "c8b08f6f3811ee2bd4bb74cce8fd60f51db2d555102d7d62adc55a8a263105f5",
+        "target_digest": "d73338831ef5365d8f2e0c1e63a7a38561afab22233924c7807051aaf2f74d18"
+      },
       "source": {
         "authors": [
           "Gigel Militaru"
@@ -34,7 +58,7 @@
         "revision": "d786521ec02536764089417ac74eec8576eb55c5",
         "sha256": "c8b08f6f3811ee2bd4bb74cce8fd60f51db2d555102d7d62adc55a8a263105f5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d73338831ef5365d8f2e0c1e63a7a38561afab22233924c7807051aaf2f74d18"
     }
   }
