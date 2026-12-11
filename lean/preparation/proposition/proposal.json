@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every finite non-abelian simple group $G$",
+      "id": "finite-group-domain",
+      "lean_fragment": "∀ (G : Type) [Group G] [Finite G],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A group $G$ is non-abelian if $ab\\ne ba$ for some $a,b\\in G$.",
+      "id": "nonabelian-hypothesis",
+      "lean_fragment": "(∃ a b : G, a * b ≠ b * a) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For such a group, simplicity means that every normal subgroup is either $\\{1_G\\}$ or $G$.",
+      "id": "simplicity-hypothesis",
+      "lean_fragment": "(∀ N : Subgroup G, N.Normal → N = ⊥ ∨ N = ⊤) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "does there exist a finite quandle $(X,\\triangleleft)$",
+      "id": "finite-quandle-witness",
+      "lean_fragment": "∃ (X : Type) (q : Quandle X), Finite X ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A quandle is a set $X$ with a binary operation $\\triangleleft$ for which $x\\mapsto x\\triangleleft y$ is bijective for every $y\\in X$, and for all $x,y,z\\in X$,\n$$\n(x\\triangleleft y)\\triangleleft z=(x\\triangleleft z)\\triangleleft(y\\triangleleft z),\n\\qquad x\\triangleleft x=x.\n$$",
+      "id": "right-quandle-axioms",
+      "lean_fragment": "let op (x y : X) := @Shelf.act X q.toRack.toShelf y x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The group $\\operatorname{Aut}(X,\\triangleleft)$ consists of all bijections $f\\colon X\\to X$ satisfying $f(x\\triangleleft y)=f(x)\\triangleleft f(y)$ for every $x,y\\in X$, with composition as the group operation.",
+      "id": "full-automorphism-group",
+      "lean_fragment": "let automorphisms : Subgroup (Equiv.Perm X) :=\n         { carrier := { f | ∀ x y, f (op x y) = op (f x) (f y) }\n           one_mem' := fun _ _ => rfl\n           mul_mem' {f g} hf hg := fun x y => by\n             change f (g (op x y)) = op (f (g x)) (f (g y))\n             rw [show g (op x y) = op (g x) (g y) from hg x y,\n               show f (op (g x) (g y)) = _ from hf (g x) (g y)]\n           inv_mem' {f} hf := fun x y => f.injective <| by\n             change f (f.symm (op x y)) = f (op (f.symm x) (f.symm y))\n             rw [show f (op (f.symm x) (f.symm y)) = _ from hf (f.symm x) (f.symm y),\n               f.apply_symm_apply, f.apply_symm_apply, f.apply_symm_apply] }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every finite non-abelian simple group $G$, does there exist a finite quandle $(X,\\triangleleft)$ such that $\\operatorname{Aut}(X,\\triangleleft)\\cong G$ as groups?",
+      "id": "group-isomorphism",
+      "lean_fragment": "Nonempty (G ≃* automorphisms)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d786521ec02536764089417ac74eec8576eb55c5",
+  "reading": {
+    "en": {
+      "contribution": "The formalization quantifies over finite nonabelian simple groups and encodes the full automorphism group of each quandle witness by its operation-preserving permutations.",
+      "credit": "Gigel Militaru posed Question Three in the first arXiv version of Which groups are automorphism groups of racks and established the alternating-group cases in the same paper.",
+      "motivation": "The problem asks whether finite quandles realize every finite nonabelian simple group as a full automorphism group.",
+      "statement": "For every finite non-abelian simple group $G$, does there exist a finite quandle $(X,\\triangleleft)$ such that $\\operatorname{Aut}(X,\\triangleleft)\\cong G$ as groups?",
+      "title": "Militaru’s Question Three on finite non-abelian simple groups as quandle automorphism groups"
+    },
+    "zh": {
+      "contribution": "形式化对有限非阿贝尔单群作全称量化，并以保持 quandle 运算的全部置换构造所求的全自同构群。",
+      "credit": "吉杰尔·米利塔鲁在论文《哪些群是 rack 的自同构群？》的第一版预印本中提出问题三，并在同一版论文中给出了交错群的实现。",
+      "motivation": "这个问题询问，有限 quandle 的全自同构群能否实现每一个有限非阿贝尔单群。",
+      "statement": "对每个有限非阿贝尔单群 $G$，是否都存在一个有限 quandle $(X,\\triangleleft)$，使它的全自同构群 $\\operatorname{Aut}(X,\\triangleleft)$ 与 $G$ 同构？",
+      "title": "Militaru 的问题三（有限非阿贝尔单群的 quandle 自同构群实现）"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-231633-AF0C-FiniteNonabelianSimpleGroupsAsFiniteQuandleAutomorphismGroups",
+  "review_scope": {
+    "boundary_cases": "The nonabelian condition excludes trivial and cyclic groups. Empty and singleton quandles have trivial automorphism groups and cannot witness the required isomorphism.",
+    "correspondence": {
+      "conclusion": "For each such group there exists a quandle on a finite carrier with a group isomorphism between its full automorphism group and the input group.",
+      "correspondence": "The group premises are explicit. The finite witness carries a Mathlib Quandle structure, and the permutation subgroup implements the full automorphism group under composition.",
+      "definitions": "Pages four and five define a quandle by bijective right translations, right self-distributivity and idempotence. Its automorphisms are all operation-preserving self-bijections.",
+      "hypotheses": "The input has a group structure, a finite carrier, a pair of noncommuting elements, and only the trivial and whole group as normal subgroups.",
+      "reviewer": "site-review-D4vi9WimytaosTEoZUAg6iyj7h2n7JoRPYVUpiWrrG0",
+      "scope": "The reviewed target is the positive universal assertion in Question Three. Corollary Three dot Ten covers alternating groups. The fixed TrureTuring refutation concerns Question Two.",
+      "source_statement": "Question Three in Section Four on page sixteen asks whether every finite non-abelian simple group is the automorphism group of a finite quandle."
+    },
+    "dependencies": "The formalization uses Mathlib group, finite-type, quandle, permutation, subgroup and multiplicative-equivalence definitions. The paper supplies the definitions and question being formalized.",
+    "domains": "Both group and quandle carriers are finite. Each finite mathematical carrier has an isomorphic copy in the stated Lean universe.",
+    "nonvacuity": "The alternating group of degree five supplies an admissible input. Corollary Three dot Ten supplies finite quandle realizations for alternating groups.",
+    "preparer": "site-publication-d786521ec02536764089417ac74eec8576eb55c5",
+    "reviewer": "site-review-D4vi9WimytaosTEoZUAg6iyj7h2n7JoRPYVUpiWrrG0",
+    "source_sha256": "c8b08f6f3811ee2bd4bb74cce8fd60f51db2d555102d7d62adc55a8a263105f5",
+    "target_digest": "d73338831ef5365d8f2e0c1e63a7a38561afab22233924c7807051aaf2f74d18"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gigel Militaru"
+    ],
+    "locator": "Section Four, page sixteen, Question Three",
+    "path": "README.md",
+    "prior_credit": "Gigel Militaru posed this question in the first arXiv version of Which groups are automorphism groups of racks?",
+    "revision": "d786521ec02536764089417ac74eec8576eb55c5",
+    "sha256": "c8b08f6f3811ee2bd4bb74cce8fd60f51db2d555102d7d62adc55a8a263105f5"
+  },
+  "source_digest": "c8b08f6f3811ee2bd4bb74cce8fd60f51db2d555102d7d62adc55a8a263105f5",
+  "sources": {
+    "README.md": {
+      "sha256": "c8b08f6f3811ee2bd4bb74cce8fd60f51db2d555102d7d62adc55a8a263105f5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (G : Type) [Group G] [Finite G],\n    (∃ a b : G, a * b ≠ b * a) →\n    (∀ N : Subgroup G, N.Normal → N = ⊥ ∨ N = ⊤) →\n    ∃ (X : Type) (q : Quandle X), Finite X ∧\n      (let op (x y : X) := @Shelf.act X q.toRack.toShelf y x\n       let automorphisms : Subgroup (Equiv.Perm X) :=\n         { carrier := { f | ∀ x y, f (op x y) = op (f x) (f y) }\n           one_mem' := fun _ _ => rfl\n           mul_mem' {f g} hf hg := fun x y => by\n             change f (g (op x y)) = op (f (g x)) (f (g y))\n             rw [show g (op x y) = op (g x) (g y) from hg x y,\n               show f (op (g x) (g y)) = _ from hf (g x) (g y)]\n           inv_mem' {f} hf := fun x y => f.injective <| by\n             change f (f.symm (op x y)) = f (op (f.symm x) (f.symm y))\n             rw [show f (op (f.symm x) (f.symm y)) = _ from hf (f.symm x) (f.symm y),\n               f.apply_symm_apply, f.apply_symm_apply, f.apply_symm_apply] }\n       Nonempty (G ≃* automorphisms))\n",
+    "state": "preparing",
+    "target_digest": "d73338831ef5365d8f2e0c1e63a7a38561afab22233924c7807051aaf2f74d18"
+  },
+  "target_id": "proposition"
+}

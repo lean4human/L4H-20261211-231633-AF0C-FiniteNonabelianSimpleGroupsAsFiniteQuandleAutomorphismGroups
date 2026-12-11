@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Every finite group on a larger universe has an isomorphic copy on a finite type in the stated universe. The hypotheses and requested isomorphism transport along that copy.",
+      "clause": "finite-group-domain",
+      "conclusion": "For each input satisfying these assumptions the target requires a quandle realization, which may depend on the input group.",
+      "definitions": "Group includes the operations and group laws. Finite expresses finiteness of the underlying type.",
+      "dependencies": "The domain uses Mathlib Group and Finite. The statement of Question Three supplies the finite group requirement.",
+      "hypotheses": "Finiteness is a standing assumption on the given group. Noncommutativity and the normal-subgroup condition are subsequent premises.",
+      "nonvacuity": "The alternating group of degree five is finite, nonabelian and simple, so the full hypothesis has an example.",
+      "quantifiers": "The outer universal binder ranges over carriers with a group structure and a finiteness instance before either substantive hypothesis is supplied.",
+      "scope_and_credit": "Militaru asks about all finite nonabelian simple groups in Question Three on page sixteen. Question Two ranges over finite groups with trivial center.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Any abelian group fails this premise, including the trivial group and finite cyclic groups of prime order.",
+      "clause": "nonabelian-hypothesis",
+      "conclusion": "The implication requires the quandle realization when both explicit input premises hold.",
+      "definitions": "The negation of commutativity is expressed by witnesses to a failed commutation equation.",
+      "dependencies": "The multiplication and element equality are those of the group structure supplied in the outer binder.",
+      "hypotheses": "The existence of the pair is an input premise. The normal-subgroup premise is imposed on the same group.",
+      "nonvacuity": "The alternating group of degree five supplies a pair of noncommuting elements in a simple group.",
+      "quantifiers": "After a finite group is fixed, there must be a pair of elements of that group whose products in opposite orders differ.",
+      "scope_and_credit": "This premise expresses the word non-abelian in the original wording of Militaru’s Question Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A group with a nonidentity proper normal subgroup fails this premise. The noncommutativity premise excludes the trivial group.",
+      "clause": "simplicity-hypothesis",
+      "conclusion": "Under the two group premises it remains to provide the finite quandle and the full automorphism group isomorphism.",
+      "definitions": "The bottom subgroup consists of the identity and the top subgroup consists of the entire group.",
+      "dependencies": "Subgroup normality and the bottom and top subgroups are Mathlib group-theoretic notions.",
+      "hypotheses": "The target requires the normal-subgroup alternative alongside the separate noncommutativity condition.",
+      "nonvacuity": "The alternating group of degree five satisfies the normal-subgroup condition along with the other input requirements.",
+      "quantifiers": "Every subgroup of the fixed group is considered, and the alternative about that subgroup is conditional on normality.",
+      "scope_and_credit": "The condition encodes the word simple in Question Three. The recorded counterexample for Question Two has a proper normal subgroup.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty or singleton carrier has a trivial permutation group and cannot realize a nonabelian group. Finite witness carriers can be represented in the stated universe.",
+      "clause": "finite-quandle-witness",
+      "conclusion": "The witness must have a finite carrier and satisfy the subsequent group-isomorphism requirement.",
+      "definitions": "Quandle packages a binary operation with the rack axioms and idempotence. Finite applies to its underlying carrier.",
+      "dependencies": "The existential construction uses Mathlib Quandle and Finite. The realization is required in the paper’s Question Three.",
+      "hypotheses": "The finite nonabelian simple group is fixed before the witness is chosen. The witness may depend on that group.",
+      "nonvacuity": "Corollary Three dot Ten supplies finite quandle witnesses for alternating groups, including nonabelian simple examples.",
+      "quantifiers": "For each eligible input group the target existentially quantifies over a type and a quandle structure on it.",
+      "scope_and_credit": "Question Three on page sixteen asks for a finite quandle. Question Four separately considers rack and quandle realizations without a finite-carrier restriction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The axioms make sense on empty and singleton carriers. The realization condition excludes those carriers for every admissible input group.",
+      "clause": "right-quandle-axioms",
+      "conclusion": "The resulting operation has bijective right translations, right self-distributivity and idempotence, as required by the paper.",
+      "definitions": "The paper fixes the right argument of its operation. Shelf.act takes that right argument first, so the local operation reverses the Lean argument order.",
+      "dependencies": "The definitions are on pages four and five. The fixed upstream rack-automorphism file documents the same Shelf.act convention.",
+      "hypotheses": "The supplied structure is a Quandle on the witness carrier. It gives the shelf and rack structure used by the local operation.",
+      "nonvacuity": "The paper supplies nontrivial finite quandle examples in Proposition Three dot Nine and Corollary Three dot Ten.",
+      "quantifiers": "Right translation is bijective for each right argument, right self-distributivity holds for every triple, and idempotence holds for every element.",
+      "scope_and_credit": "This clause implements Militaru’s definitions for Question Three. The right-rack convention and idempotence axiom occur in Section One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On empty and singleton carriers the construction gives the trivial group, which cannot satisfy the final condition for the inputs here.",
+      "clause": "full-automorphism-group",
+      "conclusion": "The identity, composition and inverse clauses certify the subgroup under permutation composition. This is the full quandle automorphism group.",
+      "definitions": "Equiv.Perm supplies all self-bijections. The subgroup carrier selects exactly the permutations preserving the quandle operation.",
+      "dependencies": "The construction uses Mathlib permutations and subgroups. It matches the paper’s description of automorphisms as bijective endomorphisms of the magma.",
+      "hypotheses": "Membership requires operation preservation. The inverse argument uses injectivity of the given permutation and the preservation equality.",
+      "nonvacuity": "The identity always belongs to the subgroup. Corollary Three dot Ten gives finite quandles for which this full subgroup is nonabelian.",
+      "quantifiers": "The carrier contains each permutation for which operation preservation holds for every ordered pair of carrier elements.",
+      "scope_and_credit": "The paper defines the full group on page four. The group generated by right translations is discussed separately on page five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A trivial automorphism group cannot be isomorphic to an admissible input. The isomorphism transports across isomorphic finite copies.",
+      "clause": "group-isomorphism",
+      "conclusion": "The target asserts the positive realization statement. The inverse equivalence gives the isomorphism in the order used in the English question.",
+      "definitions": "A multiplicative equivalence is a bijection respecting multiplication. Nonempty expresses the existence of such an equivalence as a proposition.",
+      "dependencies": "The assertion uses Mathlib multiplicative equivalence and the subgroup defined immediately above it.",
+      "hypotheses": "The input group satisfies the three group conditions and the chosen quandle carrier is finite. The codomain is the whole operation-preserving permutation subgroup.",
+      "nonvacuity": "Corollary Three dot Ten supplies positive instances for nonabelian simple alternating groups, illustrating the full witness requirement.",
+      "quantifiers": "The existence of a group isomorphism is asserted inside the witness binders for the same given group and finite quandle.",
+      "scope_and_credit": "The universal assertion is the content of Gigel Militaru’s Question Three. The paper supplies the alternating-group instances.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9de46b5999167021c115cb73265d53b2569356cedc984e20c3b5ec98e4446d98",
+  "repository": "lean4human/L4H-20261211-231633-AF0C-FiniteNonabelianSimpleGroupsAsFiniteQuandleAutomorphismGroups",
+  "reviewer_operation": "site-review-D4vi9WimytaosTEoZUAg6iyj7h2n7JoRPYVUpiWrrG0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original Question Three on page sixteen is a standalone yes-or-no question posed by Gigel Militaru. The audited clauses cover the finite group domain, noncommutativity, the normal-subgroup definition of simplicity, the existence of a finite quandle, the axioms in the author’s right-operation convention, the full group of operation-preserving permutations under composition, and the group isomorphism. Every clause has a contiguous anchor in the frozen README and Target file. Corollary Three dot Ten gives the alternating-group instances. The fixed refutation of Question Two uses a group with a proper nontrivial normal subgroup.",
+  "source_digest": "c8b08f6f3811ee2bd4bb74cce8fd60f51db2d555102d7d62adc55a8a263105f5",
+  "target_id": "proposition"
+}
