@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-231633-AF0C-FiniteNonabelianSimpleGroupsAsFiniteQuandleAutomorphismGroups",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every finite non-abelian simple group $G$, does there exist a finite quandle $(X,\\triangleleft)$ such that $\\operatorname{Aut}(X,\\triangleleft)\\cong G$ as groups?",
+          "title": "Militaru’s Question Three on finite non-abelian simple groups as quandle automorphism groups",
+          "value": "A resolution would determine whether finite quandles realize the entire class of finite non-abelian simple groups through their full automorphism groups. The paper supplies realizations for alternating groups."
+        },
+        "zh": {
+          "statement": "对每个有限非阿贝尔单群 $G$，是否都存在一个有限 quandle $(X,\\triangleleft)$，使它的全自同构群 $\\operatorname{Aut}(X,\\triangleleft)$ 与 $G$ 同构？",
+          "title": "Militaru 的问题三（有限非阿贝尔单群的 quandle 自同构群实现）",
+          "value": "这个问题旨在判定有限 quandle 的全自同构群能否实现所有有限非阿贝尔单群。原文给出了交错群的实现。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Gigel Militaru"
+        ],
+        "locator": "Section Four, page sixteen, Question Three",
+        "path": "README.md",
+        "prior_credit": "Gigel Militaru posed this question in the first arXiv version of Which groups are automorphism groups of racks?",
+        "revision": "d786521ec02536764089417ac74eec8576eb55c5",
+        "sha256": "c8b08f6f3811ee2bd4bb74cce8fd60f51db2d555102d7d62adc55a8a263105f5"
+      },
+      "state": "preparing",
+      "target_digest": "d73338831ef5365d8f2e0c1e63a7a38561afab22233924c7807051aaf2f74d18"
+    }
+  }
 }
